@@ -1,6 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import playerController from "../utils/playerController";
+import GesturePanel from "../components/GesturePanel";
 
 let youtubeApiPromise;
 
@@ -18,9 +19,11 @@ function loadYouTubeAPI() {
         resolve(window.YT);
       };
 
-      if (!document.querySelector(
-        'script[src="https://www.youtube.com/iframe_api"]'
-      )) {
+      if (
+        !document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        )
+      ) {
         const script = document.createElement("script");
         script.src = "https://www.youtube.com/iframe_api";
         document.head.appendChild(script);
@@ -106,6 +109,7 @@ export default function Watch() {
               playerController.setPlayer(event.target);
               setPlayerReady(true);
             },
+
             onError: () => {
               if (active) {
                 setError("YouTube could not play this video.");
@@ -135,13 +139,24 @@ export default function Watch() {
   }, [videoId]);
 
   const runCommand = (command) => {
+    if (!playerReady) {
+      console.warn(
+        "Player is not ready. Command ignored:",
+        command
+      );
+      return;
+    }
+
     playerController.execute(command);
   };
 
   return (
     <main className="page watch-page">
       <h1>Watch Video</h1>
-      <p>Enter a YouTube link to start your gesture-controlled video.</p>
+
+      <p>
+        Enter a YouTube link to start your gesture-controlled video.
+      </p>
 
       <form onSubmit={handleLoadVideo} className="youtube-form">
         <input
@@ -157,7 +172,11 @@ export default function Watch() {
         </button>
       </form>
 
-      {error && <p role="alert" className="error-message">{error}</p>}
+      {error && (
+        <p role="alert" className="error-message">
+          {error}
+        </p>
+      )}
 
       {videoId && (
         <>
@@ -165,32 +184,63 @@ export default function Watch() {
             <div ref={playerElementRef} />
           </div>
 
-          <p>{playerReady ? "Player ready!" : "Preparing player..."}</p>
+          <p>
+            {playerReady
+              ? "Player ready!"
+              : "Preparing player..."}
+          </p>
 
           <div className="manual-controls">
-            <button disabled={!playerReady} onClick={() => runCommand("TOGGLE_PLAY")}>
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("TOGGLE_PLAY")}
+            >
               Play / Pause
             </button>
-            <button disabled={!playerReady} onClick={() => runCommand("TOGGLE_MUTE")}>
+
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("TOGGLE_MUTE")}
+            >
               Mute / Unmute
             </button>
-            <button disabled={!playerReady} onClick={() => runCommand("VOLUME_DOWN")}>
+
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("VOLUME_DOWN")}
+            >
               Volume -
             </button>
-            <button disabled={!playerReady} onClick={() => runCommand("VOLUME_UP")}>
+
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("VOLUME_UP")}
+            >
               Volume +
             </button>
-            <button disabled={!playerReady} onClick={() => runCommand("REWIND")}>
+
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("REWIND")}
+            >
               -10 sec
             </button>
-            <button disabled={!playerReady} onClick={() => runCommand("FORWARD")}>
+
+            <button
+              disabled={!playerReady}
+              onClick={() => runCommand("FORWARD")}
+            >
               +10 sec
             </button>
           </div>
+
+          <GesturePanel onCommand={runCommand} />
         </>
       )}
 
-      <p className="module-label">Video Playback Module — Priyanshi</p>
+      <p className="module-label">
+        Video Playback Module — Priyanshi
+      </p>
     </main>
   );
 }
