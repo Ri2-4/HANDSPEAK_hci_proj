@@ -1,0 +1,536 @@
+
+/* ========================================
+   HANDSPEAK — Gesture Control Module
+   ======================================== */
+
+.gesture-panel {
+  --gp-accent: #a78bfa;
+  --gp-muted: #a1a1b5;
+  --gp-border: #303044;
+  --gp-success: #4ade80;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #f4f4fa;
+  background: linear-gradient(
+    145deg,
+    #191925,
+    #11111b
+  );
+  border: 1px solid var(--gp-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.gesture-panel * {
+  box-sizing: border-box;
+}
+
+/* Panel header */
+
+.gesture-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gesture-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gesture-heading-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 12px;
+}
+
+.gesture-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.gesture-heading p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--gp-muted);
+}
+
+/* Camera status badge */
+
+.gesture-camera-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.camera-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.camera-inactive {
+  color: #a1a1b5;
+  background: rgba(161, 161, 181, 0.1);
+}
+
+.camera-loading {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.camera-active {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.camera-active .camera-status-dot {
+  animation: gesture-pulse 2s infinite;
+}
+
+/* Webcam preview */
+
+.webcam-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 14px;
+  background: #090910;
+  border: 1px solid #29293a;
+}
+
+.webcam-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.webcam-video-active {
+  opacity: 1;
+}
+
+/* Webcam placeholder */
+
+.webcam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 10px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.08),
+    transparent 75%
+  );
+}
+
+.webcam-placeholder-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 50%;
+}
+
+.webcam-placeholder h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.webcam-placeholder p {
+  max-width: 240px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gp-muted);
+}
+
+/* Loading animation */
+
+.webcam-spinner {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 10px;
+  border: 3px solid rgba(167, 139, 250, 0.15);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: gesture-spin 0.8s linear infinite;
+}
+
+@keyframes gesture-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gesture-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Live camera overlay */
+
+.webcam-live-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #ffffff;
+  background: rgba(10, 10, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.webcam-live-dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: gesture-pulse 2s infinite;
+}
+
+/* Decorative camera corners */
+
+.webcam-corners {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+}
+
+.webcam-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: #a78bfa;
+  border-style: solid;
+  border-width: 0;
+}
+
+.webcam-corner.top-left {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.webcam-corner.top-right {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.webcam-corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.webcam-corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* Gesture metrics */
+
+.gesture-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gesture-metric-card,
+.gesture-action-card {
+  min-width: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #20202e;
+  border: 1px solid #303044;
+  border-radius: 12px;
+}
+
+.gesture-metric-label {
+  color: var(--gp-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.gesture-metric-value {
+  font-size: 17px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* Confidence progress bar */
+
+.gesture-confidence-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: #353548;
+  border-radius: 20px;
+}
+
+.gesture-confidence-fill {
+  height: 100%;
+  background: #a78bfa;
+  border-radius: 20px;
+  transition:
+    width 0.15s ease,
+    background 0.2s ease;
+}
+
+.gesture-confidence-fill.confidence-valid {
+  background: linear-gradient(
+    90deg,
+    #22c55e,
+    #4ade80
+  );
+}
+
+/* Last command */
+
+.gesture-action-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gesture-action-content strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gesture-action-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: 9px;
+}
+
+.gesture-command-count {
+  font-size: 12px;
+  color: var(--gp-muted);
+}
+
+/* Status and error feedback */
+
+.gesture-status-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gesture-status-icon {
+  flex-shrink: 0;
+  color: #a78bfa;
+  font-size: 17px;
+}
+
+.gesture-error-message {
+  padding: 12px 14px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Camera control buttons */
+
+.gesture-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gesture-button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gesture-start-button {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #6d28d9
+  );
+}
+
+.gesture-start-button:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #7c3aed
+  );
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.3);
+  transform: translateY(-1px);
+}
+
+.gesture-stop-button {
+  color: #e4e4ed;
+  background: #252535;
+  border-color: #3a3a50;
+}
+
+.gesture-stop-button:hover:not(:disabled) {
+  background: #353548;
+  transform: translateY(-1px);
+}
+
+.gesture-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.gesture-button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Privacy note */
+
+.gesture-privacy-note {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--gp-muted);
+}
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+  .gesture-panel {
+    padding: 16px;
+    gap: 14px;
+    border-radius: 15px;
+  }
+
+  .gesture-heading h2 {
+    font-size: 18px;
+  }
+
+  .gesture-heading-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .gesture-metric-card,
+  .gesture-action-card {
+    padding: 12px;
+  }
+
+  .gesture-metric-value {
+    font-size: 15px;
+  }
+
+  .gesture-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .webcam-placeholder-icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .gesture-panel *,
+  .gesture-panel *::before,
+  .gesture-panel *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
