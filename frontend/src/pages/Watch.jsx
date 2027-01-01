@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import playerController from "../utils/playerController";
 import GesturePanel from "../components/GesturePanel";
+import YouTubeSearch from "../components/YouTubeSearch";
 import "../styles/watch.css";
 
 let youtubeApiPromise;
@@ -113,7 +114,17 @@ export default function Watch() {
   const [playerFailed, setPlayerFailed] = useState(false);
 
   const playerElementRef = useRef(null);
+  const handleSelectSearchVideo = (selectedVideoId) => {
+  if (!selectedVideoId) return;
 
+  setError("");
+  setUrl("");
+  setPlayerReady(false);
+  setPlayerFailed(false);
+  playerController.setPlayer(null);
+
+  setVideoId(selectedVideoId);
+  };
   const handleLoadVideo = async (e) => {
     e.preventDefault();
 
@@ -260,7 +271,11 @@ export default function Watch() {
           gestures.
         </p>
       </header>
+      {/* YouTube Search */}
 
+        <YouTubeSearch
+         onSelectVideo={handleSelectSearchVideo}
+       />
       {/* Video source */}
 
       <section className="watch-source-card">
