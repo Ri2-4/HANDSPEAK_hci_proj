@@ -10,3 +10,8 @@ __pycache__/
 
 # Flask instance files
 instance/
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+

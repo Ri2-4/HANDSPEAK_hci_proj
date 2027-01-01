@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Watch from "./pages/Watch";
 import Guide from "./pages/Guide";
 import GestureTest from "./pages/GestureTest";
+import YouTubeSearchTest from "./pages/YouTubeSearchTest";
 
 export default function App() {
   return (
@@ -18,10 +19,17 @@ export default function App() {
         <Route path="/guide" element={<Guide />} />
 
         {import.meta.env.DEV && (
-          <Route
-            path="/test-gesture"
-            element={<GestureTest />}
-          />
+          <>
+            <Route
+              path="/test-gesture"
+              element={<GestureTest />}
+            />
+
+            <Route
+              path="/test-youtube-search"
+              element={<YouTubeSearchTest />}
+            />
+          </>
         )}
       </Routes>
     </>
