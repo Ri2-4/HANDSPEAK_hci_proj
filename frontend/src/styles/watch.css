@@ -1,0 +1,490 @@
+
+/* ========================================
+   HANDSPEAK — Watch Page
+   ======================================== */
+
+.watch-page {
+  --watch-accent: #a78bfa;
+  --watch-muted: #94a3b8;
+  --watch-border: #303044;
+  --watch-surface: #191925;
+
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #f1f5f9;
+  text-align: left;
+}
+
+/* Page heading */
+
+.watch-page .watch-eyebrow {
+  color: var(--watch-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.watch-page .watch-header {
+  margin-bottom: 28px;
+}
+
+.watch-page .watch-header h1 {
+  margin: 12px 0;
+  color: #f1f5f9;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.watch-page .watch-header p {
+  color: var(--watch-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* YouTube URL section */
+
+.watch-page .watch-source-card {
+  padding: 22px;
+  margin-bottom: 24px;
+  background: var(--watch-surface);
+  border: 1px solid var(--watch-border);
+  border-radius: 18px;
+}
+
+.watch-page .watch-input-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.watch-page .youtube-form {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+
+.watch-page .youtube-form input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  color: #f1f5f9;
+  background: #10111a;
+  border: 1px solid #353548;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.watch-page .youtube-form input::placeholder {
+  color: #94a3b8;
+}
+
+.watch-page .youtube-form input:focus {
+  border-color: var(--watch-accent);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.watch-page .youtube-form button {
+  min-height: 48px;
+  padding: 12px 24px;
+  color: white;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.watch-page .youtube-form button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.watch-page .youtube-form button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Main workspace */
+
+.watch-page .watch-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.watch-page .watch-player-card {
+  min-width: 0;
+  padding: 22px;
+  background: linear-gradient(145deg, #191925, #11111b);
+  border: 1px solid var(--watch-border);
+  border-radius: 20px;
+}
+
+.watch-page .watch-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.watch-page .watch-card-header h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+/* Player status */
+
+.watch-page .watch-player-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.watch-page .watch-player-status.is-ready {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.watch-page .watch-status-dot {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* YouTube player */
+
+.watch-page .video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  overflow: hidden;
+  background: #080910;
+  border: 1px solid #29293a;
+  border-radius: 12px;
+}
+
+.watch-page .video-container iframe,
+.watch-page .video-container > div {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Manual playback controls */
+
+.watch-page .watch-controls-heading {
+  margin: 22px 0 12px;
+  color: var(--watch-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.watch-page .manual-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.watch-page .manual-controls button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 78px;
+  padding: 12px 8px;
+  color: #e2e8f0;
+  background: #242435;
+  border: 1px solid #36364b;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.watch-page .manual-controls button:hover:not(:disabled) {
+  color: #ffffff;
+  background: #34294d;
+  border-color: var(--watch-accent);
+  transform: translateY(-2px);
+}
+
+.watch-page .manual-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.watch-page .watch-control-icon {
+  color: #c4b5fd;
+  font-size: 23px;
+  line-height: 1;
+}
+
+/* Compact gesture panel */
+
+.watch-page .gesture-panel {
+  padding: 18px;
+  gap: 14px;
+}
+
+.watch-page .gesture-heading h2 {
+  color: #f1f5f9;
+  font-size: 18px;
+}
+
+.watch-page .gesture-heading-icon {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+
+.watch-page .webcam-preview {
+  aspect-ratio: 4 / 3;
+}
+
+.watch-page .webcam-placeholder {
+  padding: 12px;
+  gap: 8px;
+}
+
+.watch-page .webcam-placeholder-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.watch-page .gesture-metric-card,
+.watch-page .gesture-action-card {
+  padding: 12px;
+}
+
+.watch-page .gesture-metric-value {
+  font-size: 15px;
+}
+
+.watch-page .gesture-button {
+  padding: 10px 8px;
+  font-size: 12px;
+}
+
+/* Quick gesture reference */
+
+.watch-page .watch-gesture-reference {
+  margin-top: 24px;
+  padding: 22px;
+  background: var(--watch-surface);
+  border: 1px solid var(--watch-border);
+  border-radius: 18px;
+}
+
+.watch-page .watch-gesture-reference h2 {
+  margin: 0 0 16px;
+  color: #f1f5f9;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.watch-page .watch-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.watch-page .watch-reference-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  text-align: center;
+  background: #222231;
+  border: 1px solid #303044;
+  border-radius: 12px;
+}
+
+.watch-page .watch-reference-icon {
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.watch-page .watch-reference-item strong {
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.watch-page .watch-reference-item small {
+  color: var(--watch-muted);
+  font-size: 11px;
+}
+
+/* Empty state */
+
+.watch-page .watch-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 32px;
+  gap: 14px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 92, 246, 0.1),
+    transparent 75%
+  ), #14141e;
+  border: 1px dashed #404057;
+  border-radius: 20px;
+}
+
+.watch-page .watch-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.12);
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.watch-page .watch-empty-state h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 22px;
+}
+
+.watch-page .watch-empty-state p {
+  max-width: 420px;
+  font-size: 14px;
+}
+
+/* Error and footer */
+
+.watch-page .error-message {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.watch-page .watch-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--watch-muted);
+  font-size: 12px;
+}
+
+.watch-page button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1000px) {
+  .watch-page .watch-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .watch-page .webcam-preview {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .watch-page .watch-reference-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .watch-page {
+    padding: 24px 16px 40px;
+  }
+
+  .watch-page .youtube-form {
+    flex-direction: column;
+  }
+
+  .watch-page .youtube-form button {
+    width: 100%;
+  }
+
+  .watch-page .watch-source-card,
+  .watch-page .watch-player-card,
+  .watch-page .watch-gesture-reference {
+    padding: 16px;
+  }
+
+  .watch-page .watch-workspace {
+    gap: 16px;
+  }
+
+  .watch-page .manual-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .watch-page .watch-reference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-page *,
+  .watch-page *::before,
+  .watch-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Ensure the YouTube iframe fills its container */
+
+.watch-page .video-container iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
