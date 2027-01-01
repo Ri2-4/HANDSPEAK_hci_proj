@@ -1,8 +1,8 @@
-
+from youtube_routes import youtube_bp
 from flask import Flask, render_template, send_from_directory
 
 app = Flask(__name__)
-
+app.register_blueprint(youtube_bp)
 
 @app.route("/")
 def home():
